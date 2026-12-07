@@ -7,7 +7,18 @@
   },
   "files": {
     "ignoreUnknown": false,
-    "includes": ["src/**/*.js", "src/**/*.ts", "src/**/*.tsx", "src/**/*.cjs", "src/**/*.mjs"]
+    "includes": [
+      "src/**/*.js",
+      "src/**/*.ts",
+      "src/**/*.tsx",
+      "src/**/*.cjs",
+      "src/**/*.mjs",
+      "worker/**/*.js",
+      "worker/**/*.ts",
+      "worker/**/*.tsx",
+      "worker/**/*.cjs",
+      "worker/**/*.mjs"
+    ]
   },
   "formatter": {
     "enabled": true,
