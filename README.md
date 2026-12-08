@@ -26,9 +26,9 @@ Two Cloudflare Workers in a single repo:
 | `pnpm build` | Build to `dist/` |
 | `pnpm preview` | Preview production build |
 | `pnpm check` | Astro check + lint |
-| `pnpm lint` | Biome lint `./src` |
-| `pnpm format` | Biome format `./src` |
-| `pnpm typecheck` | `tsc --noEmit` |
+| `pnpm lint` | Biome lint `./src` and `./worker` |
+| `pnpm format` | Biome format `./src` and `./worker` |
+| `pnpm typecheck` | `tsc --noEmit` and worker `tsc -p worker/tsconfig.json` |
 | `pnpm test` | Vitest |
 | `pnpm deploy` | Deploy API worker + main site to Cloudflare |
 | `pnpm deploy:api` | Deploy only the API worker |

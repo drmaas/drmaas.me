@@ -10,7 +10,7 @@ export interface Env {
 }
 
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(request, env): Promise<Response> {
     const redirectTarget = canonicalRedirectUrl(
       request.url,
       request.headers.get("X-Forwarded-Proto"),
@@ -47,4 +47,4 @@ export default {
       headers,
     });
   },
-};
+} satisfies ExportedHandler<Env>;
