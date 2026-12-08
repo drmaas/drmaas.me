@@ -12,8 +12,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check && pnpm run lint",
-    "lint": "biome lint ./src ./worker",
-    "format": "biome format --write ./src",
+    "lint": "biome lint --error-on-warnings ./src ./worker",
+    "format": "biome format --write ./src ./worker",
     "prepare": "husky",
     "test": "vitest",
     "test:ci": "pnpm build && vitest run",
@@ -53,6 +53,9 @@
   },
   "lint-staged": {
     "src/**/*.{cjs,mjs,js,ts,tsx}": [
+      "pnpm lint"
+    ],
+    "worker/**/*.{cjs,mjs,js,ts,tsx}": [
       "pnpm lint"
     ]
   },
