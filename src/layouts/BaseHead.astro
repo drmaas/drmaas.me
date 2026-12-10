@@ -1,6 +1,7 @@
 ---
 import config from "src/config";
 import { resolveOgImageUrl } from "src/lib/og-image";
+import { structuredDataScriptHtml } from "src/lib/structured-data";
 
 export interface Props {
   title: string;
@@ -60,6 +61,8 @@ const baseSite = import.meta.env.BASE_URL
 <meta name="summary" content={summary} />
 
 <link rel="shortcut icon" href={baseSite + icon} type="image/x-icon">
+
+<script type="application/ld+json" set:html={structuredDataScriptHtml(siteOrigin)} />
 
 <script is:inline>
   function setDataThemeAttribute(){
