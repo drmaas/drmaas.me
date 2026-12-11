@@ -7,11 +7,6 @@ import {
 export { Counter } from "./counter.do";
 export { RateLimiter } from "./rateLimiter.do";
 
-export interface Env {
-  COUNTER: DurableObjectNamespace;
-  RATE_LIMITER: DurableObjectNamespace;
-}
-
 function clientIp(request: Request): string {
   return request.headers.get("CF-Connecting-IP") ?? "unknown";
 }
