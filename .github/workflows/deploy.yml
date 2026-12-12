@@ -7,7 +7,9 @@ on:
 
 jobs:
   deploy:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
     steps:
       - uses: actions/checkout@v4
 
@@ -29,6 +31,11 @@ jobs:
 
       - name: Build site and test
         run: pnpm test:ci
+
+      - name: E2E (focus-visible)
+        run: pnpm test:e2e
+        env:
+          CI: true
 
       - name: Deploy API worker
         run: pnpm --filter @drmaas/resume-api exec wrangler deploy
