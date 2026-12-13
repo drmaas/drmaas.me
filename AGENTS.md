@@ -12,7 +12,7 @@ Astro v6 · Tailwind v4 · daisyUI 5 · TypeScript · pnpm
 | `pnpm check` | Astro check + lint |
 | `pnpm lint` | Biome lint `./src` and `./worker` |
 | `pnpm format` | Biome format `./src` |
-| `pnpm typecheck` | `tsc --noEmit` (site `src/`) plus `typecheck:worker` (`tsc -p worker/tsconfig.json`) |
+| `pnpm typecheck` | Site `tsc --noEmit`, `typecheck:worker` (`worker/tsconfig.json`), and `typecheck:api` (`pnpm --filter @drmaas/resume-api exec tsc --noEmit`) |
 | `pnpm test` | Vitest |
 | `pnpm deploy` | Deploy API worker + main site to Cloudflare |
 | `pnpm deploy:api` | Deploy only the API worker |
