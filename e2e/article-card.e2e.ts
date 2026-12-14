@@ -139,6 +139,7 @@ for (const path of articleListPaths) {
       );
 
       const card = cardWithImage.first();
+      await card.scrollIntoViewIfNeeded();
       const link = card.locator("a.article-card-link");
       const href = await link.getAttribute("href");
       expect(href).toBeTruthy();

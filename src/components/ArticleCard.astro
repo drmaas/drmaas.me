@@ -24,13 +24,12 @@ const description =
 
 const slug = fileToSlug(content.filePath ?? "", "md");
 const url = `/articles/${slug}`;
-const titleId = `article-card-title-${slug}`;
 
 const date = new Date(content.data.date).toDateString();
 ---
 
 <div
-  class="article-card group card relative sm:card-side bg-base-100 shadow-lg hover:shadow-2xl transition-all duration-300 motion-reduce:transition-none w-full border border-base-300/50 hover:border-primary/50 overflow-hidden outline-none has-[:focus-visible]:outline-none has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-base-100"
+  class="article-card card relative sm:card-side bg-base-100 shadow-lg hover:shadow-2xl transition-all duration-300 motion-reduce:transition-none w-full border border-base-300/50 hover:border-primary/50 overflow-hidden outline-none has-[:focus-visible]:outline-none has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-base-100"
 >
   {
     content.data.image ? (
@@ -48,27 +47,22 @@ const date = new Date(content.data.date).toDateString();
     ) : null
   }
 
-  <div class="card-body pointer-events-none">
-    <TitleTag
-      id={titleId}
-      class="card-title text-2xl mb-2 text-primary transition-colors duration-200 motion-reduce:transition-none group-hover:text-primary-focus"
+  <div class="card-body">
+    <a
+      href={url}
+      class="article-card-link block no-underline text-inherit after:absolute after:inset-0 after:z-0 focus-visible:!ring-0 focus-visible:!ring-offset-0"
     >
-      {content.data.title}
-    </TitleTag>
-    <div class="flex items-center gap-3 text-sm opacity-70 mb-3">
-      <DateComponent date={date} />
-      <span class="text-base-300">•</span>
-      <ReadingTimeComponent content={rendered} />
-    </div>
-    <p class="line-clamp-3 text-base">
-      {description}
-    </p>
+      <TitleTag class="card-title relative z-10 text-2xl mb-2 text-primary">
+        {content.data.title}
+      </TitleTag>
+      <div class="relative z-10 flex items-center gap-3 text-sm opacity-70 mb-3">
+        <DateComponent date={date} />
+        <span class="text-base-300">•</span>
+        <ReadingTimeComponent content={rendered} />
+      </div>
+      <p class="relative z-10 line-clamp-3 text-base">
+        {description}
+      </p>
+    </a>
   </div>
-  <a
-    href={url}
-    aria-labelledby={titleId}
-    class="article-card-link absolute inset-0 z-10 no-underline focus-visible:!ring-0 focus-visible:!ring-offset-0"
-  >
-    <span class="sr-only">Read article: {content.data.title}</span>
-  </a>
 </div>
