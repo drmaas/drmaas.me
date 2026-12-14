@@ -130,21 +130,17 @@ for (const path of articleListPaths) {
       await expectCardNavigatesLikeTitle(page, card);
     });
 
-    test("hero image opens the post when the card has one", async ({ page }) => {
+    test("stretched overlay opens the post on the card leading edge", async ({
+      page,
+    }) => {
       await page.goto(path);
-      const cardWithImage = page.locator(".article-card:has(figure img)");
-      test.skip(
-        (await cardWithImage.count()) === 0,
-        "No published posts with frontmatter image in this build",
-      );
-
-      const card = cardWithImage.first();
+      const card = page.locator(".article-card").first();
       await card.scrollIntoViewIfNeeded();
       const link = card.locator("a.article-card-link");
       const href = await link.getAttribute("href");
       expect(href).toBeTruthy();
 
-      await clickCardAt(page, card, { xFactor: 0.2, yFactor: 0.4 });
+      await clickCardAt(page, card, { xFactor: 0.04, yFactor: 0.45 });
       await page.waitForURL(`**${href}`);
       expect(page.url()).toContain(href ?? "");
     });
