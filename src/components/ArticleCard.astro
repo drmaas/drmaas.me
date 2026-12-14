@@ -22,17 +22,18 @@ const description =
   content.data.description ||
   parse(rendered).querySelector("p:first-of-type")?.innerText;
 
-const url = `/articles/${fileToSlug(content.filePath ?? "", "md")}`;
+const slug = fileToSlug(content.filePath ?? "", "md");
+const url = `/articles/${slug}`;
 
 const date = new Date(content.data.date).toDateString();
 ---
 
 <div
-  class="card sm:card-side bg-base-100 shadow-lg hover:shadow-2xl transition-all duration-300 w-full border border-base-300/50 hover:border-primary/50 overflow-hidden"
+  class="article-card card relative sm:card-side bg-base-100 shadow-lg hover:shadow-2xl transition-all duration-300 motion-reduce:transition-none w-full border border-base-300/50 hover:border-primary/50 overflow-hidden outline-none has-[:focus-visible]:outline-none has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-base-100"
 >
   {
     content.data.image ? (
-      <figure class="sm:w-80 sm:flex-shrink-0">
+      <figure class="pointer-events-none sm:w-80 sm:flex-shrink-0">
         <img
           width="300"
           height="200"
@@ -49,17 +50,19 @@ const date = new Date(content.data.date).toDateString();
   <div class="card-body">
     <a
       href={url}
-      class="no-underline text-primary hover:text-primary-focus transition-colors duration-200"
+      class="article-card-link select-text [-webkit-user-drag:none] block no-underline text-inherit after:absolute after:inset-0 after:z-0 focus-visible:!ring-0 focus-visible:!ring-offset-0"
     >
-      <TitleTag class="card-title text-2xl mb-2">{content.data.title}</TitleTag>
+      <TitleTag class="card-title relative z-10 text-2xl mb-2 text-primary">
+        {content.data.title}
+      </TitleTag>
+      <div class="relative z-10 flex items-center gap-3 text-sm opacity-70 mb-3">
+        <DateComponent date={date} />
+        <span class="text-base-300">•</span>
+        <ReadingTimeComponent content={rendered} />
+      </div>
+      <p class="relative z-10 line-clamp-3 text-base">
+        {description}
+      </p>
     </a>
-    <div class="flex items-center gap-3 text-sm opacity-70 mb-3">
-      <DateComponent date={date} />
-      <span class="text-base-300">•</span>
-      <ReadingTimeComponent content={rendered} />
-    </div>
-    <p class="line-clamp-3 text-base">
-      {description}
-    </p>
   </div>
 </div>
