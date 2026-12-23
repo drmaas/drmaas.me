@@ -15,7 +15,7 @@ function parseWranglerJsonc(text: string): {
   };
 }
 
-describe("root wrangler.jsonc assets", () => {
+describe("wrangler.jsonc site assets", () => {
   it("serves dist/404.html for unknown paths", () => {
     const wranglerPath = join(process.cwd(), "wrangler.jsonc");
     const wrangler = parseWranglerJsonc(readFileSync(wranglerPath, "utf8"));
