@@ -1,29 +1,21 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import { render } from "astro:content";
-import BaseLayout from "../../layouts/BaseLayout.astro";
-import TableOfContents from "../../components/TableOfContents.astro";
-import TableOfContentsMobile from "../../components/TableOfContentsMobile.astro";
-
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
 import { fileToSlug, sortDateDescending } from "../../misc";
 import { getPostsForStaticPaths } from "../../lib/published-posts";
-import DateComponent from "@components/DateComponent.astro";
-import ReadingTimeComponent from "@components/ReadingTimeComponent.astro";
-import ArticleNav from "@components/ArticleNav.astro";
-import ArticleHeroImage from "@components/ArticleHeroImage.astro";
-import { postShareImage } from "src/lib/og-image";
 
 export interface Props {
-  post: CollectionEntry<'posts'>;
-  prevPost: CollectionEntry<'posts'>;
-  nextPost: CollectionEntry<'posts'>;
+  post: CollectionEntry<"posts">;
+  prevPost: CollectionEntry<"posts">;
+  nextPost: CollectionEntry<"posts">;
 }
 
 export async function getStaticPaths() {
   const posts = sortDateDescending(await getPostsForStaticPaths());
   const numberOfPosts = posts.length;
 
-  return posts.map((post: CollectionEntry<'posts'>, i: number) => ({
+  return posts.map((post: CollectionEntry<"posts">, i: number) => ({
     params: {
       slug: fileToSlug(post.filePath ?? "", "md"),
     },
@@ -36,71 +28,18 @@ export async function getStaticPaths() {
   }));
 }
 
-// Get properties (frontmatter) for the previous/next posts
 const { post, prevPost, nextPost } = Astro.props as Props;
 const { Content, headings } = await render(post);
 const rendered = post.rendered?.html ?? "";
-const {
-  title,
-  image,
-  imageDescription,
-  imageWidth,
-  imageHeight,
-  description,
-} = post.data;
-const date = post.data.date
-  ? new Date(post.data.date).toDateString()
-  : undefined;
-const prevUrl = prevPost.data
-  ? `/articles/${fileToSlug(prevPost.filePath ?? "", "md")}`
-  : "";
-const nextUrl = nextPost.data
-  ? `/articles/${fileToSlug(nextPost.filePath ?? "", "md")}`
-  : "";
-const shareImage = postShareImage(image);
 ---
 
-<BaseLayout title={title} description={description} image={shareImage} activeLink="articles">
-  <div>
-    <div class="container max-w-7xl md:pb-10 md:pt-16 mx-auto pb-8 pt-12">
-      <h1
-        class="text-3xl md:text-5xl 2xl:text-6xl mb-[0.8em] font-extrabold mx-auto"
-      >
-        {title}
-      </h1>
-      {
-        image ? (
-          <ArticleHeroImage
-            src={image}
-            alt={imageDescription ?? title}
-            transitionName={image}
-            width={imageWidth}
-            height={imageHeight}
-          />
-        ) : null
-      }
-
-      <div>
-        <div class="flex flex-wrap gap-2 mt-8">
-          {date && <DateComponent date={date} />}
-          <span> • </span>
-          <ReadingTimeComponent content={rendered} />
-        </div>
-      </div>
-    </div>
-    <div
-      class="container flex max-w-7xl mx-auto gap-8 items-start mb-16"
-    >
-      {headings.length > 0 && <TableOfContents headings={headings} />}
-      <div class="min-w-0 flex-1">
-        {headings.length > 0 && (
-          <TableOfContentsMobile headings={headings} />
-        )}
-        <article class="prose md:prose-lg lg:prose-xl prose-slate dark:prose-invert max-w-none prose-headings:scroll-mt-20 prose-pre:font-mono">
-          <Content />
-        </article>
-      </div>
-    </div>
-    <ArticleNav prevPost={prevPost} nextPost={nextPost} />
-  </div>
-</BaseLayout>
+<ArticleLayout
+  content={post.data}
+  headings={headings}
+  readingTimeContent={rendered}
+  prevPost={prevPost}
+  nextPost={nextPost}
+  activeLink="articles"
+>
+  <Content />
+</ArticleLayout>
