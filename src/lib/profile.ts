@@ -36,6 +36,10 @@ export function profileHomeMetaDescription(): string {
   return trimToMetaDescription(profileIntro);
 }
 
+export function profileNotFoundMetaDescription(): string {
+  return trimToMetaDescription(`Page not found. ${profileIntro}`);
+}
+
 const profileAboutSuffix =
   " I'm particularly interested in composable agent architectures and how agentic tooling changes the way developers ship software.";
 
