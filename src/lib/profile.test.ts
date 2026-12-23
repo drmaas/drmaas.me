@@ -8,6 +8,7 @@ import {
   profileHeroSkills,
   profileHomeMetaDescription,
   profileIntro,
+  profileTagline,
   profileMetaKeywords,
   profileNotFoundMetaDescription,
   profileSiteSummary,
@@ -94,14 +95,22 @@ describe("profileMetaKeywords", () => {
 describe("profileAboutMetaDescription", () => {
   it("uses shared about copy and stays within limit", () => {
     const description = profileAboutMetaDescription();
+    const homeDescription = profileHomeMetaDescription();
     expect(description).not.toBe("My blog");
-    expect(description.startsWith(profileAbout.slice(0, 20))).toBe(true);
+    expect(description).not.toBe(homeDescription);
+    expect(description.startsWith(profileTagline.slice(0, 12))).toBe(true);
     expect(description.length).toBeLessThanOrEqual(metaDescriptionMaxLength);
   });
 
   it.skipIf(!distExists)(
-    "built about HTML includes profile hero skill chips",
+    "built about HTML meta descriptions match profileAboutMetaDescription",
     () => {
+      const expected = profileAboutMetaDescription();
+      const homeExpected = profileHomeMetaDescription();
+      const homeHtml = fs.readFileSync(
+        path.join(distRoot, "index.html"),
+        "utf8",
+      );
       const html = fs.readFileSync(
         path.join(distRoot, "about", "index.html"),
         "utf8",
@@ -109,11 +118,26 @@ describe("profileAboutMetaDescription", () => {
       for (const skill of profileHeroSkills) {
         expect(html).toContain(skill);
       }
+
+      const homeDescMatch = homeHtml.match(
+        /<meta name="description" content="([^"]*)"/,
+      );
+      expect(homeDescMatch?.[1]).toBe(homeExpected);
+      expect(expected).not.toBe(homeExpected);
+
       const descriptionMatch = html.match(
         /<meta name="description" content="([^"]*)"/,
       );
-      expect(descriptionMatch).not.toBeNull();
-      expect(descriptionMatch?.[1]).not.toBe("My blog");
+      const ogMatch = html.match(
+        /<meta property="og:description" content="([^"]*)"/,
+      );
+      const twitterMatch = html.match(
+        /<meta name="twitter:description" content="([^"]*)"/,
+      );
+      expect(descriptionMatch?.[1]).toBe(expected);
+      expect(ogMatch?.[1]).toBe(expected);
+      expect(twitterMatch?.[1]).toBe(expected);
+      expect(descriptionMatch?.[1]).not.toBe(homeDescMatch?.[1]);
     },
   );
 });
