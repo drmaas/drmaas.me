@@ -1,42 +1,140 @@
 ---
+import ArticleCard from "@components/ArticleCard.astro";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import config from "src/config";
-import { capitalizeString } from "src/misc";
+import { capitalizeString, sortDateDescending } from "src/misc";
+import {
+  profileAbout,
+  profileAboutMetaDescription,
+  profileHeroSkills,
+  profileTagline,
+} from "src/lib/profile";
+import { getPublishedPosts } from "src/lib/published-posts";
 
+const posts = sortDateDescending(await getPublishedPosts()).slice(0, 3);
 const { social } = config;
 const { fullName } = config.metaData;
+const aboutDescription = profileAboutMetaDescription();
 ---
 
-<BaseLayout title="About Me" activeLink="about">
-  <div class="max-w-2xl mx-auto px-4 mb-32 mt-8">
-    <h1 class="text-center mb-8 text-4xl font-bold">
-      About Me
-    </h1>
-
-    <div class="prose prose-slate max-w-none dark:prose-invert mb-12">
-      <p class="text-lg">
-        Hi, I'm {fullName}. I write about software engineering, architecture, and life. 
-        I hope you find my posts relevant and useful.
-      </p>
-
-      <p class="text-lg">
-        You can find me on various platforms:
-      </p>
-    </div>
-
-    <div class="flex justify-center gap-8 mt-8">
-      {social.map((ele) => (
-        <a
-          class="w-12 h-12 flex items-center justify-center hover:scale-125 transition-transform duration-200 hover:opacity-80"
-          href={ele.link}
-          target="_blank"
-          rel="noreferrer noopener"
-          title={`Visit my ${capitalizeString(ele.link.replace(/.+\/\/|www.|\..+/g, ''))} account`}
+<BaseLayout title="About Me" description={aboutDescription} activeLink="about">
+  <section
+    class="max-w-6xl mx-auto mb-16 mt-4 px-4"
+    aria-labelledby="about-hero-heading"
+  >
+    <div
+      class="flex flex-col items-center gap-8 rounded-box border border-base-content/10 bg-base-200/60 p-6 shadow-sm sm:p-8 md:flex-row md:items-start md:gap-10"
+    >
+      <picture>
+        <source srcset="/images/profile-hero.webp" type="image/webp" />
+        <img
+          src="/images/profile-hero.jpg"
+          alt={`${fullName} — software engineer`}
+          width="512"
+          height="512"
+          class="aspect-square w-32 shrink-0 rounded-full object-cover ring-2 ring-primary/25 shadow-md sm:w-40 md:w-48"
+          loading="eager"
+          decoding="async"
+        />
+      </picture>
+      <div class="min-w-0 flex-1 text-center md:text-left">
+        <h1
+          id="about-hero-heading"
+          class="text-3xl font-bold tracking-tight sm:text-4xl"
         >
-          <span class="sr-only">{`Link to my ${capitalizeString(ele.link.replace(/.+\/\/|www.|\..+/g, ''))} account`}</span>
-          <span class="w-full h-full [&>svg]:w-full [&>svg]:h-full" set:html={ele.svg} />
-        </a>
-      ))}
+          {fullName}
+        </h1>
+        <p class="mt-2 text-sm text-base-content/80 sm:text-base">
+          {profileTagline}
+        </p>
+        <p class="mt-4 text-base leading-relaxed text-base-content/80">
+          {profileAbout}
+        </p>
+        <ul
+          class="mt-5 flex flex-wrap justify-center gap-2 md:justify-start"
+          aria-label="Highlighted skills"
+        >
+          {
+            profileHeroSkills.map((skill) => (
+              <li>
+                <span class="inline-flex items-center rounded-full border-[1.5px] border-base-content/40 px-3 py-1 text-sm font-medium text-base-content">
+                  {skill}
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+        <div
+          class="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center md:justify-start"
+        >
+          <a href="/resume/" class="btn btn-primary shadow-sm"> View Resume </a>
+          <a href="#featured-articles" class="btn btn-outline btn-primary">
+            Featured Articles
+          </a>
+        </div>
+      </div>
     </div>
-  </div>
+  </section>
+
+  <section class="max-w-2xl mx-auto px-4 mb-12">
+    <div class="flex justify-center gap-8">
+      {
+        social.map((ele) => (
+          <a
+            class="flex h-12 w-12 items-center justify-center transition-transform duration-200 hover:scale-125 hover:opacity-80 motion-reduce:transform-none motion-reduce:transition-none"
+            href={ele.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            title={`Visit my ${capitalizeString(ele.link.replace(/.+\/\/|www.|\..+/g, ""))} account`}
+          >
+            <span class="sr-only">
+              {`Link to my ${capitalizeString(ele.link.replace(/.+\/\/|www.|\..+/g, ""))} account`}
+            </span>
+            <span
+              class="h-full w-full [&>svg]:h-full [&>svg]:w-full"
+              set:html={ele.svg}
+            />
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section
+    id="featured-articles"
+    class="max-w-6xl mx-auto mb-32 px-4"
+    aria-labelledby="featured-articles-heading"
+  >
+    <h2
+      id="featured-articles-heading"
+      class="mb-6 text-center text-3xl font-bold sm:text-4xl"
+    >
+      Featured Articles
+    </h2>
+
+    <div class="flex flex-col justify-center gap-8">
+      {posts.map((post) => <ArticleCard content={post} headingLevel={3} />)}
+
+      <a
+        href="/articles/"
+        class="btn btn-primary btn-lg mx-auto mt-4 shadow-lg transition-shadow duration-200 hover:shadow-xl"
+      >
+        <span>View All Articles</span>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-6 w-6"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          aria-hidden="true"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+        </svg>
+      </a>
+    </div>
+  </section>
 </BaseLayout>

@@ -45,6 +45,11 @@ const profileAboutSuffix =
 
 export const profileAbout = profileIntro + profileAboutSuffix;
 
+/** Meta description for `/about/` (full about copy, trimmed for snippets). */
+export function profileAboutMetaDescription(): string {
+  return trimToMetaDescription(profileAbout);
+}
+
 export const profileHeroSkills = [
   "Agent Engineering",
   "Application Architecture",

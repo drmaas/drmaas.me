@@ -4,6 +4,7 @@ import path from "node:path";
 import {
   metaDescriptionMaxLength,
   profileAbout,
+  profileAboutMetaDescription,
   profileHeroSkills,
   profileHomeMetaDescription,
   profileIntro,
@@ -86,6 +87,33 @@ describe("profileMetaKeywords", () => {
         expect(content).toContain(skill);
       }
       expect(content).not.toContain("LangChain");
+    },
+  );
+});
+
+describe("profileAboutMetaDescription", () => {
+  it("uses shared about copy and stays within limit", () => {
+    const description = profileAboutMetaDescription();
+    expect(description).not.toBe("My blog");
+    expect(description.startsWith(profileAbout.slice(0, 20))).toBe(true);
+    expect(description.length).toBeLessThanOrEqual(metaDescriptionMaxLength);
+  });
+
+  it.skipIf(!distExists)(
+    "built about HTML includes profile hero skill chips",
+    () => {
+      const html = fs.readFileSync(
+        path.join(distRoot, "about", "index.html"),
+        "utf8",
+      );
+      for (const skill of profileHeroSkills) {
+        expect(html).toContain(skill);
+      }
+      const descriptionMatch = html.match(
+        /<meta name="description" content="([^"]*)"/,
+      );
+      expect(descriptionMatch).not.toBeNull();
+      expect(descriptionMatch?.[1]).not.toBe("My blog");
     },
   );
 });
