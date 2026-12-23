@@ -12,6 +12,7 @@ export interface Props {
   description?: string;
   activeLink?: string;
   image?: string;
+  robots?: string;
 }
 
 const {
@@ -19,6 +20,7 @@ const {
   description = profileHomeMetaDescription(),
   activeLink = "",
   image,
+  robots,
 } = Astro.props as Props;
 const {
   metaData: { fullName },
@@ -28,7 +30,12 @@ const {
 <html lang="en" class="bg-base-100" data-theme="cmyk">
   <head>
     <PostHog />
-    <BaseHead title={title} description={description} image={image} />
+    <BaseHead
+      title={title}
+      description={description}
+      image={image}
+      robots={robots}
+    />
     <ClientRouter />
   </head>
 

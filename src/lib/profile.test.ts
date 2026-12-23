@@ -8,6 +8,7 @@ import {
   profileHomeMetaDescription,
   profileIntro,
   profileMetaKeywords,
+  profileNotFoundMetaDescription,
   profileSiteSummary,
   trimToMetaDescription,
 } from "./profile";
@@ -44,6 +45,13 @@ describe("trimToMetaDescription", () => {
     const description = profileHomeMetaDescription();
     expect(description).not.toBe("My blog");
     expect(description.startsWith(profileIntro.slice(0, 20))).toBe(true);
+    expect(description.length).toBeLessThanOrEqual(metaDescriptionMaxLength);
+  });
+
+  it("not-found meta description is profile-based and stays within limit", () => {
+    const description = profileNotFoundMetaDescription();
+    expect(description).not.toBe("My blog");
+    expect(description.startsWith("Page not found.")).toBe(true);
     expect(description.length).toBeLessThanOrEqual(metaDescriptionMaxLength);
   });
 });
