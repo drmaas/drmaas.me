@@ -1,5 +1,9 @@
 import config from "src/config";
-import { profileHeroSkills, profileTagline } from "src/lib/profile";
+import {
+  profileHeroSkills,
+  profileSiteSummary,
+  profileTagline,
+} from "src/lib/profile";
 
 const SCHEMA_CONTEXT = "https://schema.org";
 
@@ -65,7 +69,7 @@ export function buildStructuredData(siteOrigin: string): StructuredDataGraph {
     "@id": webSiteId(siteOrigin),
     name: metaData.fullName,
     url: siteUrl,
-    description: metaData.summary,
+    description: profileSiteSummary(),
     publisher: { "@id": personRef },
     author: { "@id": personRef },
   };
