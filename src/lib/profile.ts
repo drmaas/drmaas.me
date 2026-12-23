@@ -90,6 +90,43 @@ export const resumeStrengths: string[] = [
   "Communicating and coordinating across diverse groups",
 ];
 
+/** Site-wide summary for RSS, WebSite JSON-LD, and legacy summary meta. */
+export function profileSiteSummary(): string {
+  return profileAbout;
+}
+
+/** Topic page titles and themes used in meta keywords (see `src/pages/topics/`). */
+export const profileSiteTopicTerms = [
+  "Blog",
+  "Books",
+  "Links",
+  "Media",
+] as const;
+
+function dedupeMetaKeywords(terms: readonly string[]): string[] {
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const term of terms) {
+    const normalized = term.trim();
+    const key = normalized.toLowerCase();
+    if (!normalized || seen.has(key)) {
+      continue;
+    }
+    seen.add(key);
+    out.push(normalized);
+  }
+  return out;
+}
+
+/** Keywords meta: hero skills first, then resume and topic terms (deduplicated). */
+export function profileMetaKeywords(): string[] {
+  return dedupeMetaKeywords([
+    ...profileHeroSkills,
+    ...resumeStrengths,
+    ...profileSiteTopicTerms,
+  ]);
+}
+
 // Contact links shown in the resume header. `href` is rendered as a clickable
 // link — use `mailto:` for email or the full `https://` URL for sites.
 export const resumeContact: ContactItem[] = [

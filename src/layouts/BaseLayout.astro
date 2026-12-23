@@ -3,6 +3,7 @@ import "../styles/global.css";
 import BaseHead from "./BaseHead.astro";
 import { ClientRouter } from "astro:transitions";
 import config from "src/config.js";
+import { profileHomeMetaDescription } from "src/lib/profile";
 import PostHog from "../components/posthog.astro";
 import NavList from "@components/NavList.astro";
 
@@ -15,7 +16,7 @@ export interface Props {
 
 const {
   title,
-  description = "My blog",
+  description = profileHomeMetaDescription(),
   activeLink = "",
   image,
 } = Astro.props as Props;

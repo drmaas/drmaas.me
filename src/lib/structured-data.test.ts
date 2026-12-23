@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import config from "src/config";
-import { profileHeroSkills } from "src/lib/profile";
+import { profileHeroSkills, profileSiteSummary } from "src/lib/profile";
 import {
   buildStructuredData,
   serializeJsonLd,
@@ -30,6 +30,16 @@ describe("buildStructuredData", () => {
       expect(knowsAbout).toContain(skill);
     }
     expect(knowsAbout).toHaveLength(profileHeroSkills.length);
+  });
+
+  it("sets WebSite description from profileSiteSummary", () => {
+    const graph = buildStructuredData(siteOrigin);
+    const webSite = graph["@graph"].find((node) => node["@type"] === "WebSite");
+    expect(webSite).toMatchObject({
+      description: profileSiteSummary(),
+    });
+    expect(webSite?.description).not.toBe("My personal blog");
+    expect(webSite?.description).not.toBe("My blog");
   });
 
   it("links WebSite publisher and author to Person @id", () => {

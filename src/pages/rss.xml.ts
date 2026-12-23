@@ -1,7 +1,7 @@
 import rss from "@astrojs/rss";
 import type { APIContext } from "astro";
 import { getCollection } from "astro:content";
-import config from "src/config";
+import { profileSiteSummary } from "src/lib/profile";
 import { getRssFeedItems } from "src/lib/rss-feed";
 
 export async function GET(context: APIContext) {
@@ -10,7 +10,7 @@ export async function GET(context: APIContext) {
 
   return rss({
     title: "drmaas.me",
-    description: config.metaData.summary,
+    description: profileSiteSummary(),
     site,
     trailingSlash: true,
     items: getRssFeedItems(posts, site),
