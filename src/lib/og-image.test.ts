@@ -76,12 +76,21 @@ describe("article slug share meta", () => {
     );
   });
 
-  it("wires [...slug].astro through BaseLayout with shareImage", () => {
+  it("routes [...slug].astro through ArticleLayout", () => {
     const slugPage = fs.readFileSync(
       path.join(process.cwd(), "src/pages/articles/[...slug].astro"),
       "utf8",
     );
-    expect(slugPage).toContain("postShareImage");
-    expect(slugPage).toMatch(/image=\{shareImage\}/);
+    expect(slugPage).toContain("ArticleLayout");
+    expect(slugPage).not.toContain("BaseLayout");
+  });
+
+  it("wires ArticleLayout through BaseLayout with shareImage", () => {
+    const layout = fs.readFileSync(
+      path.join(process.cwd(), "src/layouts/ArticleLayout.astro"),
+      "utf8",
+    );
+    expect(layout).toContain("postShareImage");
+    expect(layout).toMatch(/image=\{shareImage\}/);
   });
 });

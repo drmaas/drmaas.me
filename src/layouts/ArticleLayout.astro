@@ -3,7 +3,10 @@ import BaseLayout from "./BaseLayout.astro";
 import TableOfContents from "../components/TableOfContents.astro";
 import TableOfContentsMobile from "../components/TableOfContentsMobile.astro";
 import type { MarkdownHeading } from "astro";
+import type { CollectionEntry } from "astro:content";
 import DateComponent from "@components/DateComponent.astro";
+import ReadingTimeComponent from "@components/ReadingTimeComponent.astro";
+import ArticleNav from "@components/ArticleNav.astro";
 import type { InferEntrySchema } from "astro:content";
 import ArticleHeroImage from "@components/ArticleHeroImage.astro";
 import { activeLinkForTopicPathname } from "src/lib/active-link";
@@ -11,11 +14,24 @@ import { postShareImage } from "src/lib/og-image";
 
 export interface Props {
   content: InferEntrySchema<"posts">;
-  headings: MarkdownHeading[];
+  headings?: MarkdownHeading[];
+  readingTimeContent?: string;
+  prevPost?: CollectionEntry<"posts">;
+  nextPost?: CollectionEntry<"posts">;
+  activeLink?: string;
 }
 
-const { content, headings } = Astro.props as Props;
+const {
+  content,
+  headings = [],
+  readingTimeContent,
+  prevPost,
+  nextPost,
+  activeLink: activeLinkProp,
+} = Astro.props as Props;
+
 const hasHeadings = Array.isArray(headings) && headings.length > 0;
+const showPostNav = Boolean(prevPost?.data || nextPost?.data);
 const {
   title,
   image,
@@ -26,7 +42,10 @@ const {
 } = content;
 const date = content.date ? new Date(content.date).toDateString() : undefined;
 const shareImage = postShareImage(image);
-const activeLink = activeLinkForTopicPathname(Astro.url.pathname);
+const activeLink = activeLinkProp ?? activeLinkForTopicPathname(Astro.url.pathname);
+
+const articleProseClass =
+  "prose md:prose-lg lg:prose-xl 2xl:prose-xl prose-slate dark:prose-invert max-w-none prose-headings:scroll-mt-20 prose-pre:overflow-x-auto prose-pre:whitespace-pre-wrap prose-code:break-words prose-pre:font-mono";
 ---
 
 <BaseLayout
@@ -43,32 +62,49 @@ const activeLink = activeLinkForTopicPathname(Astro.url.pathname);
     >
       {title}
     </h1>
-    {
-      image ? (
-        <ArticleHeroImage
-          src={image}
-          alt={imageDescription ?? title}
-          transitionName={image}
-          width={imageWidth}
-          height={imageHeight}
-        />
-      ) : null
-    }
+  {
+    image ? (
+      <ArticleHeroImage
+        src={image}
+        alt={imageDescription ?? title}
+        transitionName={image}
+        width={imageWidth}
+        height={imageHeight}
+      />
+    ) : null
+  }
 
-    <div class="flex flex-wrap justify-evenly mb-9 mt-2">
-      {date &&<DateComponent date={date}/>}
+    <div class="flex flex-wrap justify-evenly mb-9 mt-2 gap-2 items-center">
+      {date && <DateComponent date={date} />}
+      {
+        readingTimeContent ? (
+          <>
+            {date ? <span aria-hidden="true"> • </span> : null}
+            <ReadingTimeComponent content={readingTimeContent} />
+          </>
+        ) : null
+      }
     </div>
   </div>
-  <div class="flex max-w-7xl mx-auto md:px-8 px-5 gap-12 items-start">
+  <div class="flex max-w-7xl mx-auto md:px-8 px-5 gap-12 items-start mb-16">
     {hasHeadings && <TableOfContents headings={headings} />}
     <div class="min-w-0 flex-1">
       {hasHeadings && <TableOfContentsMobile headings={headings} />}
-      <article class="prose md:prose-lg 2xl:prose-xl max-w-none prose-headings:scroll-mt-20 prose-pre:overflow-x-auto prose-pre:whitespace-pre-wrap prose-code:break-words">
+      <article class={articleProseClass}>
         <slot />
       </article>
-      <a href="/articles/" class="link-focus">
-        <span class="flex flex-wrap flex-col justify-center gap-12 card-title">All Articles</span>
-      </a>
+      {
+        !showPostNav ? (
+          <a href="/articles/" class="link-focus">
+            <span class="flex flex-wrap flex-col justify-center gap-12 card-title">All Articles</span>
+          </a>
+        ) : null
+      }
     </div>
   </div>
+  {
+    showPostNav ? (
+      <ArticleNav prevPost={prevPost!} nextPost={nextPost!} />
+    ) : null
+  }
 </BaseLayout>
